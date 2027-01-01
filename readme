@@ -1,0 +1,62 @@
+\$readme = @'
+# Ministry of Justice — Inventory & Materials Management System (IMS)
+
+A bilingual (**English / አማርኛ**) web-based Inventory and Materials Management System built with **PHP** and **MySQL (PDO)**. It enforces a two-step **Maker-Checker (Recorder & Approver)** workflow so recorded materials are verified and officially approved before appearing on final reports.
+
+---
+
+## Key Features
+
+- **Role-Based Access Control (RBAC):**
+  - **Recorder (`recorder`):** Logs new materials, edits unapproved entries, and submits records for approval.
+  - **Approver (`approver`):** Reviews pending records and officially **Approves** or **Rejects** them.
+  - **Administrator (`admin`):** Full access to record, edit, approve, and delete entries.
+- **Audit & Record Locking:** Once a record is **Approved**, it is locked from edits by recorders. Any approved update resets the status to **Pending** for re-verification.
+- **Weekly Auto-Consolidation:** Logging an identical item within the same week automatically adds to its existing quantity and resets its status to **Pending** for re-approval.
+- **Bilingual Interface:** Instant switching between **English** and **Amharic (አማርኛ)** across all pages and CSV exports.
+- **Official Reporting & Export:** Filter reports by period (All Time, Weekly, Monthly, Custom Date Range), Department, Condition, or Approval Status, with **Print Sign-Off sheets** and **UTF-8 Excel (CSV) export**.
+
+---
+
+## Folder Structure
+
+```text
+C:\xampp\htdocs\IMS\
+├── config.php      # Database connection (PDO) and session initialization
+├── database.sql    # Database schema, tables, and default user accounts
+├── index.php       # Main dashboard, recording form, and approval directory
+├── lang.php        # English and Amharic translation strings
+├── login.php       # User authentication page
+├── logout.php      # Session termination
+├── report.php      # Printable reports, summaries, and Excel (CSV) export
+└── README.md       # System documentation
+```
+
+---
+
+## Installation & Setup (XAMPP)
+
+1. **Start XAMPP Services:**
+   Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
+
+2. **Import Database:**
+   - Open your browser and navigate to `http://localhost/phpmyadmin`.
+   - Click the **Import** tab, select `C:\xampp\htdocs\IMS\database.sql`, and click **Import**.
+
+3. **Launch Application:**
+   Open `http://localhost/IMS/login.php` in your browser.
+
+---
+
+## Default User Accounts
+
+| Role | Username | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Recorder** | `clerk1` | `123456` | Add and edit pending/rejected material records |
+| **Approver** | `director1` | `123456` | Approve or reject pending material records |
+| **Admin** | `admin` | `123456` | Full recording, approval, and deletion access |
+
+> **Security Note:** Update the default passwords in the `users` table before deploying this system on a live network.
+'@
+[System.IO.File]::WriteAllText("C:\xampp\htdocs\IMS\README.md", $readme, [System.Text.UTF8Encoding]::new($false))
+Write-Host "README.md saved successfully!" -ForegroundColor Green
